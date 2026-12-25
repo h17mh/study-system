@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# Your own grades and progress. Never commit this.
+data/
+*.log
