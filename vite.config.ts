@@ -5,6 +5,7 @@ import { defineConfig, type Plugin } from 'vite';
 import { createApp } from './server/app.ts';
 import { dataDir, localHosts } from './server/config.ts';
 import { createStorage } from './server/storage.ts';
+import { createSummaries } from './server/summaries.ts';
 
 /** `npm run dev` serves the same API as the real server. */
 function api(): Plugin {
@@ -13,6 +14,7 @@ function api(): Plugin {
     configureServer(server) {
       const app = createApp({
         storage: createStorage(dataDir(process.cwd())),
+        summaries: createSummaries(dataDir(process.cwd())),
         hosts: () => {
           const address = server.httpServer?.address();
           return typeof address === 'object' && address ? localHosts(address.port) : [];

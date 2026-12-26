@@ -39,6 +39,19 @@ export interface StorageOptions {
 
 const code = (e: unknown) => (e as NodeJS.ErrnoException).code ?? '';
 
+/** Runs a file operation again for as long as something else is holding the file. */
+export async function retry<T>(task: () => Promise<T>, waits: number[] = WAITS): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await task();
+    } catch (error) {
+      const wait = waits[attempt];
+      if (!LOCKED.has(code(error)) || wait === undefined) throw error;
+      await new Promise((r) => setTimeout(r, wait));
+    }
+  }
+}
+
 function parse(raw: string): Envelope | null {
   let value: unknown;
   try {
@@ -72,29 +85,19 @@ export function createStorage(dir: string, options: StorageOptions = {}) {
     return run;
   };
 
-  async function retry<T>(task: () => Promise<T>): Promise<T> {
-    for (let attempt = 0; ; attempt++) {
-      try {
-        return await task();
-      } catch (error) {
-        const wait = waits[attempt];
-        if (!LOCKED.has(code(error)) || wait === undefined) throw error;
-        await new Promise((r) => setTimeout(r, wait));
-      }
-    }
-  }
+  const locked = <T>(task: () => Promise<T>) => retry(task, waits);
 
   async function atomicWrite(path: string, data: string) {
     const temp = `${path}.${process.pid}-${++counter}.tmp`;
     try {
-      const handle = await retry(() => fs.open(temp, 'w'));
+      const handle = await locked(() => fs.open(temp, 'w'));
       try {
         await handle.writeFile(data, 'utf8');
         await handle.sync();
       } finally {
         await handle.close();
       }
-      await retry(() => rename(temp, path));
+      await locked(() => rename(temp, path));
     } catch (error) {
       await fs.rm(temp, { force: true }).catch(() => undefined);
       throw error;
@@ -104,7 +107,7 @@ export function createStorage(dir: string, options: StorageOptions = {}) {
   /** Null only when the file does not exist; a locked file is an error. */
   async function readRaw(path: string): Promise<string | null> {
     try {
-      return await retry(() => fs.readFile(path, 'utf8'));
+      return await locked(() => fs.readFile(path, 'utf8'));
     } catch (error) {
       if (code(error) === 'ENOENT') return null;
       throw error;
@@ -140,7 +143,7 @@ export function createStorage(dir: string, options: StorageOptions = {}) {
     if (good) return good;
 
     const aside = `state.corrupt-${stamp()}.json`;
-    await retry(() => rename(file, join(dir, aside)));
+    await locked(() => rename(file, join(dir, aside)));
     const backup = await newestBackup();
     if (backup) await atomicWrite(file, JSON.stringify(backup, null, 1));
     notice = { kind: backup ? 'recovered' : 'lost', aside };
@@ -164,7 +167,7 @@ export function createStorage(dir: string, options: StorageOptions = {}) {
         rev = Infinity;
       }
       if (rev > envelope.rev) {
-        await retry(() => rename(target, join(backups, `state-${day}-kept-${stamp()}.json`)));
+        await locked(() => rename(target, join(backups, `state-${day}-kept-${stamp()}.json`)));
       }
       backupDay = day;
     }

@@ -753,6 +753,118 @@ select.text-input {
   opacity: 0.92;
 }
 
+/* ---------- the PDF summary ---------- */
+
+.summary-zone {
+  border-radius: 28px;
+}
+
+.summary-zone[data-over='true'] {
+  outline: 3px dashed var(--ink);
+  outline-offset: 6px;
+}
+
+.summary-empty {
+  display: flex;
+  width: 100%;
+  min-height: 168px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 20px;
+  border: 3px dashed var(--mark);
+  border-radius: 28px;
+  background: var(--tint);
+  padding: 24px 20px;
+  text-align: center;
+}
+
+.summary-empty:hover,
+.summary-zone[data-over='true'] .summary-empty,
+.summary-more:hover,
+.summary-zone[data-over='true'] .summary-more {
+  border-style: solid;
+}
+
+/* one block of the subject's colour, a line between one file and the next */
+.summary-list {
+  margin: 0;
+  border-radius: 28px;
+  padding: 4px 16px;
+  list-style: none;
+}
+
+.summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 0;
+}
+
+.summary-row + .summary-row {
+  border-top: 2px solid color-mix(in srgb, var(--on-field) 28%, transparent);
+}
+
+.summary-file {
+  display: flex;
+  min-width: 0;
+  min-height: 52px;
+  flex: 1 1 15rem;
+  align-items: center;
+  gap: 14px;
+  border-radius: 12px;
+  text-align: start;
+}
+
+.summary-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.summary-file:hover .summary-name {
+  text-decoration-color: currentColor;
+}
+
+.summary-file:hover .btn-solid {
+  background: color-mix(in srgb, var(--on-field) 86%, var(--field));
+}
+
+/* narrow screens keep the underlined name and drop the pill */
+@media (max-width: 639px) {
+  .summary-file .btn {
+    display: none;
+  }
+}
+
+.summary-act {
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+  padding: 0 14px;
+}
+
+.summary-more {
+  display: flex;
+  width: 100%;
+  min-height: 64px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  margin-top: 12px;
+  border: 3px dashed var(--mark);
+  border-radius: 20px;
+  background: var(--tint);
+  padding: 12px 16px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -4,6 +4,10 @@ export const UNDO_MS = 6000;
 interface Toast {
   id: number;
   name: string;
+  /** What happened to it. */
+  verb: string;
+  /** A newer offer with the same key replaces this one. */
+  key?: string;
   undo: () => void;
 }
 
@@ -26,10 +30,14 @@ export const undoToasts = {
       listeners.delete(listener);
     };
   },
-  offer(name: string, undo: () => void) {
+  offer(name: string, undo: () => void, { verb = 'اتمسح', key }: { verb?: string; key?: string } = {}) {
     const id = ++next;
-    set([...toasts, { id, name, undo }]);
+    const others = key ? toasts.filter((t) => t.key !== key) : toasts;
+    set([...others, { id, name, verb, key, undo }]);
     setTimeout(() => remove(id), UNDO_MS);
+  },
+  dismiss(key: string) {
+    if (toasts.some((t) => t.key === key)) set(toasts.filter((t) => t.key !== key));
   },
   run(id: number) {
     toasts.find((t) => t.id === id)?.undo();

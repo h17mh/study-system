@@ -54,8 +54,8 @@ export function Notices() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ opacity: 0 }}
           >
-            <p>
-              اتمسح <bdi>{toast.name}</bdi>
+            <p className="min-w-0 [overflow-wrap:anywhere]">
+              {toast.verb} <bdi>{toast.name}</bdi>
             </p>
             <button
               ref={toast.id === last ? newest : undefined}

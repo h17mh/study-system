@@ -8,6 +8,7 @@ import { GradeHero } from '../components/GradeHero';
 import { Lectures } from '../components/Lectures';
 import { Mixed } from '../components/Mixed';
 import { ProgressLine } from '../components/ProgressLine';
+import { Summary } from '../components/Summary';
 import { TopBar } from '../components/TopBar';
 import { undoToasts } from '../components/undo';
 import { daysUntil } from '../lib/dates';
@@ -168,6 +169,8 @@ export function SubjectPage() {
               </>
             )}
           </section>
+
+          <Summary key={subject.id} subjectId={subject.id} titleClass={TITLE} />
         </div>
       </motion.main>
 

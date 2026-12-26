@@ -7,6 +7,7 @@
 - **دايرة الدرجات:** اكتب جبت كام ومن كام، وحدد هدفك، وهتعرف محتاج كام في الفاينل.
 - **خريطة الامتحان:** مربعات على قد درجات كل قسم، وبتتملي كل ما تخلص محاضراته.
 - **المحاضرات:** قايمة بالأولويات، ومحتاج تخلص كام محاضرة في اليوم قبل الامتحان.
+- **الملخص:** ارفع ملفات PDF لكل مادة، وافتحها بضغطة.
 - **الرئيسية:** كل موادك مترتبة بالامتحان الأقرب، ومعاها تذاكر إيه النهارده.
 
 ## التشغيل على Windows
@@ -27,12 +28,12 @@
 
 ## بياناتك
 
-كل حاجة محفوظة على جهازك في `data/state.json`، ومعاها نسخة لكل يوم من آخر 14 يوم في `data/backups/`. متمسحش فولدر `data`. ولو نزّلت نسخة أحدث، انقل الفولدر ده ليها.
+كل حاجة محفوظة على جهازك في `data/state.json`، ومعاها نسخة لكل يوم من آخر 14 يوم في `data/backups/`. ملفات الـ PDF في `data/summaries/`، ومش داخلة في النسخ اليومية، فاحتفظ بنسخة منها عندك. متمسحش فولدر `data`. ولو نزّلت نسخة أحدث، انقل الفولدر ده ليها.
 
 </div>
 
 ---
 
-**In English:** a local, offline, Arabic (RTL) exam study tracker: a grades ring that works out what you need in the final, an exam map, and lecture checklists. It starts empty. On Windows, install Node.js 22.18+ and double-click `start.bat`.
+**In English:** a local, offline, Arabic (RTL) exam study tracker: a grades ring that works out what you need in the final, an exam map, lecture checklists, and PDF summaries per subject. It starts empty. On Windows, install Node.js 22.18+ and double-click `start.bat`.
 
 For development: `npm run dev`, `npm test`, `npm run build`.

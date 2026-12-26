@@ -10,6 +10,7 @@ import { serve } from '@hono/node-server';
 import { createApp } from '../server/app.ts';
 import { dataDir, localHosts, ROOT } from '../server/config.ts';
 import { createStorage } from '../server/storage.ts';
+import { createSummaries } from '../server/summaries.ts';
 
 const PORT = Number(process.env.STUDY_PORT || 4747);
 const URL_ = `http://127.0.0.1:${PORT}`;
@@ -93,6 +94,7 @@ function main() {
   const storage = createStorage(dataDir());
   const app = createApp({
     storage,
+    summaries: createSummaries(dataDir()),
     hosts: () => localHosts(PORT),
     distDir: DIST,
     ready: () => ready,
